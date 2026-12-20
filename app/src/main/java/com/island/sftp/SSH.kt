@@ -63,6 +63,17 @@ abstract class SSH(val context: Context,
         else
             config["StrictHostKeyChecking"] = "yes"
 
+        // JSch supports the chacha20-poly1305@openssh.com cipher algorithm. However, in order for it to work, it needs 2 things:
+        // 1. BouncyCastle (bcprov-jdk18on) must be loaded in the classpath
+        // 2. The algorithm must be explicitly set enabled in JSch's cipher.c2s and cipher.s2c algorithm choice settings
+        for(key in arrayOf("cipher.c2s", "cipher.s2c")) {
+            val ciphers = JSch.getConfig(key)
+            // Algorithm is appended (if it's not already present)
+            if(!ciphers.isNullOrEmpty() && !ciphers.contains("chacha20-poly1305@openssh.com")) {
+                config[key] = "$ciphers,chacha20-poly1305@openssh.com"
+            }
+        }
+
         session.setConfig(config)
         if(userInfo != null)
             session.userInfo = userInfo
