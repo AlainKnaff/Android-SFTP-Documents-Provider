@@ -63,6 +63,16 @@ abstract class SSH(val context: Context,
         else
             config["StrictHostKeyChecking"] = "yes"
 
+        // Add chacha20-poly1305 cipher
+        for(key in arrayOf("cipher.c2s" , "cipher.s2c")) {
+            val ciphers = JSch.getConfig(key)
+		
+            if(!ciphers.isNullOrEmpty() && 
+                   !ciphers.contains("chacha20-poly1305@openssh.com")) {
+                config[key] = "$ciphers,chacha20-poly1305@openssh.com"
+            }
+        }
+
         session.setConfig(config)
         if(userInfo != null)
             session.userInfo = userInfo
