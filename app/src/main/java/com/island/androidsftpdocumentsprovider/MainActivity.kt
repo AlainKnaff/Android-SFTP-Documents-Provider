@@ -135,7 +135,7 @@ class MainActivity : ProviderActivity()
     private fun generateKey2() {
         AlertDialog.Builder(this)
             .setTitle("Choose a key type")
-            .setSingleChoiceItems(keyTypes, 1) {
+            .setSingleChoiceItems(keyTypes, 2) {
                 dialog, which -> generateKey3(keyTypes[which])
                                  dialog.dismiss()
             }
