@@ -57,11 +57,10 @@ object Keygen {
             trigger()
 
             val keyGen = KeyPairGenerator.getInstance(algo, "BC")
-            if ("ECDSA".equals(
-                    algo,
-                    ignoreCase = true
-                )
-            ) keyGen.initialize(ECGenParameterSpec("secp256r1"))
+            if ("ECDSA".equals(algo, ignoreCase = true)) 
+                keyGen.initialize(ECGenParameterSpec("secp521r1"))
+            if ("RSA".equals(algo, ignoreCase = true)) 
+                keyGen.initialize(3172)
             val keyPair = keyGen.generateKeyPair()
 
             saveKeyToFile(
