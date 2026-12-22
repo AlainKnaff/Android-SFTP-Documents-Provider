@@ -14,6 +14,7 @@
 	android:supportsRtl="true">
 	<activity
             android:name="com.island.androidsftpdocumentsprovider.MainActivity"
+	    android:configChanges="orientation|screenSize|keyboardHidden"
 	    android:exported="true">
             <intent-filter>
 		<action android:name="android.intent.action.MAIN" />
