@@ -1,0 +1,2 @@
+- add larger keys for ECDSA and RSA (more in line with current recommendations)
+- add chacha20-poly1305 cipher
