@@ -1,14 +1,14 @@
 [versions]
-agp = "9.5.0"
+agp = "9.5.3"
 kotlin = "2.4.10"
-coreKtx = "1.19.1"
+coreKtx = "1.20.0"
 appcompat = "1.8.0"
 material = "1.14.0"
 constraintlayout = "2.2.2"
 androidxRoom = "2.8.5"
-jsch = "2.28.8"
-bouncycastle = "1.86"
-bcprov = "1.86"
+jsch = "2.28.9"
+bouncycastle = "1.87"
+bcprov = "1.87"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
